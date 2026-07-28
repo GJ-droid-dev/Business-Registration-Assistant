@@ -23,9 +23,7 @@ COPY ingestion /app/ingestion
 COPY frontend /app/frontend
 
 # Install the application as a package
-# We install torch CPU first to avoid downloading massive CUDA binaries
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && \
     pip install --no-cache-dir -e .
 
 # Ensure the appuser owns the working directory

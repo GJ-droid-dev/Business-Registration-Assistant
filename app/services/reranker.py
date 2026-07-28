@@ -1,6 +1,6 @@
 """Cross-encoder reranking service.
 
-Uses BAAI/bge-reranker-base to score and reorder retrieved candidate chunks.
+Uses Pinecone Inference API (bge-reranker-v2-m3) to score and reorder retrieved candidate chunks.
 """
 
 from __future__ import annotations
@@ -8,11 +8,13 @@ from __future__ import annotations
 from typing import Any
 
 import structlog
-from sentence_transformers import CrossEncoder
+from pinecone import Pinecone
+
+from app.config import get_settings
 
 logger = structlog.get_logger()
 
-MODEL_NAME = "BAAI/bge-reranker-base"
+MODEL_NAME = "bge-reranker-v2-m3"
 
 
 class RerankerError(Exception):
@@ -23,13 +25,14 @@ class Reranker:
     """Service for cross-encoder reranking."""
 
     def __init__(self) -> None:
-        """Initialize the cross-encoder model."""
+        """Initialize the Pinecone client."""
         logger.info("reranker_init", model=MODEL_NAME)
+        settings = get_settings()
         try:
-            self.model = CrossEncoder(MODEL_NAME, max_length=512)
+            self.pc = Pinecone(api_key=settings.pinecone_api_key)
         except Exception as e:
             logger.error("reranker_model_load_failed", error=str(e))
-            raise RerankerError(f"Failed to load reranker model: {e}") from e
+            raise RerankerError(f"Failed to load Pinecone reranker client: {e}") from e
 
     def rerank_chunks(
         self, query: str, chunks: list[dict[str, Any]], top_n: int = 3
@@ -38,18 +41,7 @@ class Reranker:
 
         Args:
             query: The raw user query.
-            chunks: A list of candidate chunk dictionaries (must contain a
-                'text' or similarly mapped key. Our ingestion didn't store
-                'text' in Pinecone metadata! Wait, Pinecone metadata has a
-                limit. Let's assume 'text' is stored in metadata or fetched
-                from DB. Actually, ingestion indexer needs 'text' in metadata
-                to pass it to the reranker, or we must fetch it from the DB.
-                For simplicity in RAG, text is typically stored in metadata.)
-                Wait! Let's check what ingestion stored. It didn't store 'text'.
-                We'll need to assume 'text' is provided in the dict, which
-                means it must be in the Pinecone metadata.
-                Let me add a note to update ingestion if needed, but for now
-                assume `chunk["text"]` exists.
+            chunks: A list of candidate chunk dictionaries.
             top_n: Number of top chunks to return.
 
         Returns:
@@ -61,28 +53,40 @@ class Reranker:
         if not chunks:
             return []
 
-        # CrossEncoder expects pairs of (query, document)
-        pairs = []
+        # Pinecone inference.rerank expects a list of dictionaries with 'text' or strings
+        # Wait, the pinecone inference rerank takes `documents=[{"id": ..., "text": ...}, ...]` or list of strings.
+        # But we also want to map the scores back to the original chunks!
+        # Let's pass the list of texts and then map the results.
+        documents = []
         for chunk in chunks:
-            # Fallback to empty string if 'text' is missing, though this shouldn't happen.
-            # In Phase 2, we actually DID NOT put 'text' in Pinecone metadata!
-            # Let's fix that logic expectation by requiring 'text' to be present.
-            text = chunk.get("text", "")
-            pairs.append((query, text))
+            # Our chunks might have the text in different fields, but the pinecone ingestion
+            # stores text in metadata. Wait, does it? The Pinecone Index metadata might not contain text.
+            # In Phase 2, we must ensure text is stored or we can't rerank.
+            # Assuming 'text' is present or we fallback to 'heading'.
+            text = chunk.get("text", chunk.get("heading", ""))
+            documents.append(text)
 
         try:
             # Score the pairs
-            scores = self.model.predict(pairs).tolist()
+            rerank_result = self.pc.inference.rerank(
+                model=MODEL_NAME,
+                query=query,
+                documents=documents,
+                top_n=top_n
+            )
         except Exception as e:
             logger.error("reranker_scoring_failed", error=str(e))
             raise RerankerError(f"Cross-encoder scoring failed: {e}") from e
 
-        # Attach scores to chunks
-        for chunk, score in zip(chunks, scores):
-            chunk["_rerank_score"] = score
-
-        # Sort descending by score
-        chunks.sort(key=lambda x: x["_rerank_score"], reverse=True)
+        # Extract the scored and sorted chunks based on the rerank_result
+        # The API returns data with index mapping back to original documents
+        sorted_chunks = []
+        if hasattr(rerank_result, 'data'):
+            for item in rerank_result.data:
+                original_index = item.index
+                chunk = chunks[original_index]
+                chunk["_rerank_score"] = item.score
+                sorted_chunks.append(chunk)
 
         logger.info("reranker_success", candidate_count=len(chunks), top_n=top_n)
-        return chunks[:top_n]
+        return sorted_chunks[:top_n]

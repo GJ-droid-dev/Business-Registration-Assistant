@@ -1,0 +1,415 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BharatBiz AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "india-green": "#138808",
+                        "on-primary-fixed-variant": "#003dab",
+                        "surface-container": "#edeeef",
+                        "text-main": "#111827",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-low": "#f3f4f5",
+                        "tertiary": "#735c00",
+                        "surface-container-high": "#e7e8e9",
+                        "on-tertiary-container": "#4e3d00",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#434654",
+                        "border-subtle": "#E5E7EB",
+                        "primary-container": "#1a56db",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-secondary-fixed-variant": "#2c4480",
+                        "surface-tint": "#1353d8",
+                        "on-primary-container": "#d4dcff",
+                        "outline": "#737686",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#cfa600",
+                        "inverse-primary": "#b5c4ff",
+                        "primary-fixed": "#dbe1ff",
+                        "primary": "#003fb1",
+                        "on-primary-fixed": "#00174d",
+                        "outline-variant": "#c3c5d7",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "surface-variant": "#e1e3e4",
+                        "secondary-container": "#a3bafe",
+                        "india-saffron": "#FF9933",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "surface-dim": "#d9dadb",
+                        "background": "#f8f9fa",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-surface": "#191c1d",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-container": "#314885",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#001849",
+                        "inverse-surface": "#2e3132",
+                        "secondary": "#455c9a",
+                        "tertiary-fixed": "#ffe088",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "text-muted": "#6B7280",
+                        "ashoka-blue": "#000080",
+                        "tertiary-fixed-dim": "#f0c100"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-page": "1rem",
+                        "padding-card": "1.25rem",
+                        "stack-gap": "1.5rem",
+                        "inline-gap": "0.75rem",
+                        "container-max": "800px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex flex-col items-center min-h-screen relative font-body-md text-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-on-surface docked full-width top-0 sticky z-50 border-b border-border-subtle dark:border-outline-variant shadow-sm flex justify-between items-center w-full max-w-[800px] mx-auto px-margin-page h-16">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-ashoka-blue dark:text-primary-fixed">BharatBiz AI</span>
+</div>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-text-muted dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors cursor-pointer active:opacity-80" href="#">Registration</a>
+<a class="text-text-muted dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors cursor-pointer active:opacity-80" href="#">Compliance</a>
+<a class="text-text-muted dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors cursor-pointer active:opacity-80" href="#">Taxation</a>
+<a class="text-text-muted dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors cursor-pointer active:opacity-80" href="#">Grants</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-text-muted dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors cursor-pointer active:opacity-80 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+</button>
+<button class="text-text-muted dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors cursor-pointer active:opacity-80 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Disclaimer Banner -->
+<div class="bg-tertiary bg-opacity-20 sticky top-16 z-40 w-full backdrop-blur-sm">
+<div class="max-w-[800px] mx-auto px-margin-page py-2 text-center">
+<span class="font-label-bold text-label-bold text-on-tertiary-container uppercase">FACTS-ONLY MODE: ALL RESPONSES ARE SOURCED FROM OFFICIAL MCA AND STARTUP INDIA GUIDELINES. UPDATED DAILY AT 09:00 IST.</span>
+</div>
+</div>
+<!-- Main Content Canvas (Chat Area) -->
+<main id="chat-container" class="w-full max-w-container-max mx-auto px-margin-page pb-24 pt-4 flex flex-col gap-stack-gap flex-1">
+<!-- Welcome Area -->
+<section class="text-center py-6 px-4 rounded-xl border border-border-subtle bg-surface-container-lowest shadow-[0_4px_24px_-4px_rgba(0,0,0,0.02)]">
+<h1 class="font-headline-lg text-headline-lg md:text-[32px] md:leading-[40px] text-on-surface mb-2">
+                India Business Registration Assistant
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                Navigate the complexities of incorporating in India. Access instant, verified information sourced directly from official MCA and Startup India portals.
+            </p>
+</section>
+<!-- How it Works (Bento-style Grid) -->
+<section class="mb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">How it Works</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Step 1 -->
+<div class="p-padding-card rounded-lg border border-border-subtle bg-surface-container-lowest flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="shield_lock">shield_lock</span>
+</div>
+<div>
+<h3 class="font-label-bold text-label-bold text-on-surface mb-1">Privacy First</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">PII Guard ensures your personal and company data is never stored or used for training.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="p-padding-card rounded-lg border border-border-subtle bg-surface-container-lowest flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="alt_route">alt_route</span>
+</div>
+<div>
+<h3 class="font-label-bold text-label-bold text-on-surface mb-1">Smart Routing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Intent Classifier directs your query to the precise regulatory domain (MCA, DPIIT, MSME).</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="p-padding-card rounded-lg border border-border-subtle bg-surface-container-lowest flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+</div>
+<div>
+<h3 class="font-label-bold text-label-bold text-on-surface mb-1">Official Retrieval</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Vector Database searches only official government gazettes, forms, and FAQs.</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="p-padding-card rounded-lg border border-border-subtle bg-surface-container-lowest flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="verified">verified</span>
+</div>
+<div>
+<h3 class="font-label-bold text-label-bold text-on-surface mb-1">Verified Generation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">LLM Generation structures the retrieved facts into actionable, cited steps.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Example Questions -->
+<section class="flex flex-col gap-3 items-center w-full mt-4">
+<p class="font-caption text-caption text-text-muted mb-2">Try asking:</p>
+<div class="flex flex-wrap justify-center gap-inline-gap w-full">
+<button class="example-btn px-4 py-2 rounded-full border border-primary text-primary font-body-md text-body-md hover:bg-primary/5 transition-colors text-left max-w-full truncate whitespace-normal">
+                    "What are the steps to register a Private Limited Company?"
+                </button>
+<button class="example-btn px-4 py-2 rounded-full border border-primary text-primary font-body-md text-body-md hover:bg-primary/5 transition-colors text-left max-w-full truncate whitespace-normal">
+                    "What documents are required for DPIIT recognition?"
+                </button>
+<button class="example-btn px-4 py-2 rounded-full border border-primary text-primary font-body-md text-body-md hover:bg-primary/5 transition-colors text-left max-w-full truncate whitespace-normal">
+                    "Explain the exemptions under Startup India Seed Fund Scheme."
+                </button>
+</div>
+</section>
+</main>
+<!-- Bottom Fixed Input -->
+<div class="fixed bottom-0 w-full bg-surface dark:bg-on-surface z-50 border-t border-border-subtle dark:border-outline-variant shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] pb-safe pt-2">
+<div class="max-w-[800px] mx-auto px-margin-page pb-4 flex items-center gap-2">
+<div class="relative flex-1">
+<textarea class="w-full bg-surface-container-lowest border border-border-subtle rounded-lg py-3 pl-4 pr-12 font-body-md text-body-md text-text-main focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none overflow-hidden h-12" id="chat-input" placeholder="Ask about registration, compliance, or taxation..." rows="1" style="min-height: 48px; max-height: 120px;"></textarea>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-primary text-on-primary rounded flex items-center justify-center hover:bg-primary-container transition-colors disabled:opacity-50 disabled:cursor-not-allowed" id="send-btn" disabled="true">
+<span class="material-symbols-outlined text-[20px]" data-icon="send">send</span>
+</button>
+</div>
+</div>
+<!-- Mobile BottomNav (Hidden on MD) -->
+<nav class="md:hidden w-full flex justify-around items-center py-2 bg-surface dark:bg-on-surface border-t border-border-subtle dark:border-outline-variant">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-label-bold font-caption text-caption active:scale-95 transition-transform p-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="">Ask</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-muted dark:text-surface-variant font-caption text-caption active:scale-95 transition-transform p-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="">Guide</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-muted dark:text-surface-variant font-caption text-caption active:scale-95 transition-transform p-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="">Resources</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-muted dark:text-surface-variant font-caption text-caption active:scale-95 transition-transform p-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="">History</span>
+</a>
+</nav>
+</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const textarea = document.getElementById('chat-input');
+            const sendBtn = document.getElementById('send-btn');
+            const mainContent = document.getElementById('chat-container');
+            let isFirstMessage = true;
+
+            // Templates for different message types
+            const templates = {
+                user: (text) => `
+                    <div class="flex flex-col items-end w-full mt-6 animate-fade-in">
+                        <div class="bg-surface-container-low border border-border-subtle p-padding-card rounded-lg max-w-[85%] text-right">
+                            <p class="font-body-lg text-body-lg text-text-main">${escapeHtml(text)}</p>
+                        </div>
+                        <span class="font-caption text-caption text-text-muted mt-2 mr-2">Just now</span>
+                    </div>
+                `,
+                loading: () => `
+                    <div id="loading-bubble" class="flex flex-col items-start w-full mt-6">
+                        <div class="bg-surface-container-lowest border border-border-subtle p-padding-card rounded-lg flex items-center gap-2">
+                            <div class="w-2 h-2 rounded-full bg-primary animate-bounce"></div>
+                            <div class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 0.2s"></div>
+                            <div class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 0.4s"></div>
+                        </div>
+                    </div>
+                `,
+                factual: (data) => `
+                    <div class="flex flex-col items-start w-full mt-6 animate-fade-in">
+                        <div class="bg-surface-container-lowest border border-border-subtle p-padding-card rounded-lg max-w-[85%] w-full flex flex-col gap-inline-gap">
+                            <p class="font-body-lg text-body-lg text-text-main">${escapeHtml(data.answer)}</p>
+                            <div class="w-full h-px bg-border-subtle my-2"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                ${data.source_url ? `
+                                <a class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded font-label-bold text-label-bold hover:bg-primary-container transition-colors w-fit" href="${data.source_url}" target="_blank">
+                                    <span>View Official Source</span>
+                                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                                </a>` : ''}
+                                <span class="font-caption text-caption text-text-muted">Sourced: ${data.last_updated || 'Recent'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                advisory: (data) => `
+                    <div class="flex flex-col items-start w-full mt-6 animate-fade-in">
+                        <div class="bg-surface-container-lowest border border-india-saffron p-padding-card rounded-lg max-w-[85%] w-full flex flex-col gap-inline-gap relative overflow-hidden">
+                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-india-saffron"></div>
+                            <div class="flex items-center gap-2 text-on-tertiary-fixed-variant mb-2 pl-2">
+                                <span class="material-symbols-outlined">warning</span>
+                                <span class="font-label-bold text-label-bold">Advisory Limitation</span>
+                            </div>
+                            <p class="font-body-lg text-body-lg text-text-main pl-2">${escapeHtml(data.answer)}</p>
+                            <div class="w-full h-px bg-border-subtle my-2 pl-2"></div>
+                            <div class="pl-2">
+                                ${data.educational_link ? `
+                                <a class="inline-flex items-center gap-2 px-4 py-2 border border-primary text-primary rounded font-label-bold text-label-bold hover:bg-primary hover:bg-opacity-5 transition-colors w-fit" href="${data.educational_link}" target="_blank">
+                                    <span>Learn More</span>
+                                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                                </a>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `,
+                pii: (data) => `
+                    <div class="flex flex-col items-start w-full mt-6 animate-fade-in">
+                        <div class="bg-error-container border border-error bg-opacity-30 p-padding-card rounded-lg max-w-[85%] w-full flex flex-col gap-inline-gap relative overflow-hidden">
+                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+                            <div class="flex items-center gap-2 text-on-error-container mb-2 pl-2">
+                                <span class="material-symbols-outlined">gpp_bad</span>
+                                <span class="font-label-bold text-label-bold">Privacy Protection Triggered</span>
+                            </div>
+                            <p class="font-body-lg text-body-lg text-on-error-container pl-2">${escapeHtml(data.answer)}</p>
+                        </div>
+                    </div>
+                `,
+                out_of_scope: (data) => `
+                    <div class="flex flex-col items-start w-full mt-6 animate-fade-in">
+                        <div class="bg-surface-container-highest border border-border-subtle p-padding-card rounded-lg max-w-[85%] w-full flex flex-col gap-inline-gap">
+                            <div class="flex items-center gap-2 text-text-muted mb-2">
+                                <span class="material-symbols-outlined">policy</span>
+                                <span class="font-label-bold text-label-bold">Out of Scope</span>
+                            </div>
+                            <p class="font-body-lg text-body-lg text-text-main">${escapeHtml(data.answer)}</p>
+                        </div>
+                    </div>
+                `
+            };
+
+            function escapeHtml(unsafe) {
+                return (unsafe||"").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+            }
+
+            // Auto-resize textarea
+            textarea.addEventListener('input', function() {
+                this.style.height = '48px';
+                this.style.height = (this.scrollHeight) + 'px';
+                if (this.value.trim().length > 0) {
+                    sendBtn.removeAttribute('disabled');
+                } else {
+                    sendBtn.setAttribute('disabled', 'true');
+                }
+            });
+
+            const handleSend = async (forcedMessage = null) => {
+                const message = forcedMessage || textarea.value.trim();
+                if (!message) return;
+
+                if (isFirstMessage) {
+                    mainContent.innerHTML = ''; // Clear welcome screen
+                    isFirstMessage = false;
+                }
+
+                // Add user message
+                mainContent.insertAdjacentHTML('beforeend', templates.user(message));
+                textarea.value = '';
+                textarea.style.height = '48px';
+                sendBtn.setAttribute('disabled', 'true');
+                
+                // Add loading
+                mainContent.insertAdjacentHTML('beforeend', templates.loading());
+                window.scrollTo(0, document.body.scrollHeight);
+
+                try {
+                    const response = await fetch('/api/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ query: message })
+                    });
+                    
+                    const loading = document.getElementById('loading-bubble');
+                    if (loading) loading.remove();
+                    
+                    if (response.status === 429) {
+                        mainContent.insertAdjacentHTML('beforeend', templates.pii({answer: "Rate limit exceeded. Please wait a moment before asking another question."}));
+                    } else if (response.ok) {
+                        const data = await response.json();
+                        if (data.classification === 'factual') {
+                            mainContent.insertAdjacentHTML('beforeend', templates.factual(data));
+                        } else if (data.classification === 'advisory') {
+                            mainContent.insertAdjacentHTML('beforeend', templates.advisory(data));
+                        } else if (data.classification === 'pii_detected') {
+                            mainContent.insertAdjacentHTML('beforeend', templates.pii(data));
+                        } else {
+                            mainContent.insertAdjacentHTML('beforeend', templates.out_of_scope(data));
+                        }
+                    } else {
+                        mainContent.insertAdjacentHTML('beforeend', templates.out_of_scope({answer: "Server error occurred."}));
+                    }
+                } catch (error) {
+                    const loading = document.getElementById('loading-bubble');
+                    if (loading) loading.remove();
+                    mainContent.insertAdjacentHTML('beforeend', templates.out_of_scope({answer: "Network error occurred."}));
+                }
+                window.scrollTo(0, document.body.scrollHeight);
+            };
+
+            sendBtn.addEventListener('click', () => handleSend());
+            
+            textarea.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSend();
+                }
+            });
+            
+            // Handle example buttons
+            document.querySelectorAll('.example-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const text = e.target.innerText.replace(/"/g, '').trim();
+                    handleSend(text);
+                });
+            });
+            
+            sendBtn.setAttribute('disabled', 'true');
+        });
+    </script>
+    </body>
+    </html>

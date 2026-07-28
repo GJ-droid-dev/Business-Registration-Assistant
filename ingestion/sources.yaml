@@ -1,0 +1,102 @@
+# sources.yaml
+# Curated list of official government sources for business registration FAQ.
+
+- url: "https://www.gst.gov.in/help/registration"
+  title: "GST Registration Help and FAQs"
+  category: "gst"
+  scrape_method: "static"
+
+- url: "https://www.mca.gov.in/content/mca/global/en/mca/e-services/spic-e.html"
+  title: "SPICe+ Form Information"
+  category: "mca"
+  scrape_method: "js"
+
+- url: "https://www.mca.gov.in/content/mca/global/en/home/llp-incorporation.html"
+  title: "LLP Incorporation Guide"
+  category: "mca"
+  scrape_method: "js"
+
+- url: "https://www.mca.gov.in/content/mca/global/en/home/opc.html"
+  title: "One Person Company (OPC) Information"
+  category: "mca"
+  scrape_method: "js"
+
+- url: "https://udyamregistration.gov.in/Udyam_Login.aspx"
+  title: "Udyam Registration Portal"
+  category: "udyam"
+  scrape_method: "static"
+
+- url: "https://udyamregistration.gov.in/Government-India/Ministry-MSME-registration.htm"
+  title: "MSME Registration Information"
+  category: "udyam"
+  scrape_method: "static"
+
+- url: "https://www.startupindia.gov.in/content/sih/en/startup-scheme.html"
+  title: "Startup India Scheme Details"
+  category: "dpiit"
+  scrape_method: "static"
+
+- url: "https://www.startupindia.gov.in/content/sih/en/faq.html"
+  title: "Startup India FAQs"
+  category: "dpiit"
+  scrape_method: "static"
+
+- url: "https://fssai.gov.in/cms/licensing-and-registration.php"
+  title: "FSSAI Licensing and Registration"
+  category: "fssai"
+  scrape_method: "static"
+
+- url: "https://fssai.gov.in/cms/food-safety-and-standards-regulations.php"
+  title: "Food Safety and Standards Regulations"
+  category: "fssai"
+  scrape_method: "static"
+
+- url: "https://www.dgft.gov.in/CP/?opt=iec-profile-management"
+  title: "IEC Profile Management and Application"
+  category: "iec"
+  scrape_method: "js"
+
+- url: "https://www.dgft.gov.in/CP/?opt=faqs-on-iec"
+  title: "IEC Code FAQs"
+  category: "iec"
+  scrape_method: "js"
+
+- url: "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=26"
+  title: "RBI FAQs on Foreign Direct Investment"
+  category: "rbi"
+  scrape_method: "static"
+
+- url: "https://www.startupindia.gov.in/content/sih/en/international/go-to-market-guide/fdi-in-india.html"
+  title: "FDI in India - Startup Guide"
+  category: "rbi"
+  scrape_method: "static"
+
+- url: "https://lms.maharashtra.gov.in/"
+  title: "Maharashtra Labour Management System (Shop & Establishment)"
+  category: "state"
+  scrape_method: "static"
+
+- url: "https://e-karmika.karnataka.gov.in/"
+  title: "Karnataka e-Karmika (Shop & Establishment)"
+  category: "state"
+  scrape_method: "static"
+
+- url: "https://labour.delhi.gov.in/"
+  title: "Delhi Labour Department (Shop & Establishment)"
+  category: "state"
+  scrape_method: "static"
+
+- url: "https://www.gst.gov.in/help/returns"
+  title: "GST Returns Help"
+  category: "gst"
+  scrape_method: "static"
+
+- url: "https://www.gst.gov.in/help/composition"
+  title: "GST Composition Scheme"
+  category: "gst"
+  scrape_method: "static"
+
+- url: "https://www.mca.gov.in/content/mca/global/en/mca/e-services/agile-pro.html"
+  title: "AGILE-PRO Form Information"
+  category: "mca"
+  scrape_method: "js"

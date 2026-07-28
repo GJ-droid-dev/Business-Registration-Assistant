@@ -5,8 +5,8 @@ FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-# Create a non-root user and group
-RUN groupadd -r appuser && useradd -r -g appuser appuser
+# Create a non-root user and group with a home directory
+RUN groupadd -r appuser && useradd -r -m -d /home/appuser -g appuser appuser
 
 # Set working directory
 WORKDIR /app

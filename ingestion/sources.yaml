@@ -41,15 +41,15 @@
   category: "dpiit"
   scrape_method: "static"
 
-- url: "https://fssai.gov.in/cms/licensing-and-registration.php"
-  title: "FSSAI Licensing and Registration"
+- url: "https://foscos.fssai.gov.in/"
+  title: "FoSCoS - FSSAI Licensing and Registration"
   category: "fssai"
-  scrape_method: "static"
+  scrape_method: "js"
 
-- url: "https://fssai.gov.in/cms/food-safety-and-standards-regulations.php"
-  title: "Food Safety and Standards Regulations"
+- url: "https://www.fssai.gov.in/"
+  title: "Food Safety and Standards Authority of India"
   category: "fssai"
-  scrape_method: "static"
+  scrape_method: "js"
 
 - url: "https://www.dgft.gov.in/CP/?opt=iec-profile-management"
   title: "IEC Profile Management and Application"
@@ -66,10 +66,7 @@
   category: "rbi"
   scrape_method: "static"
 
-- url: "https://www.startupindia.gov.in/content/sih/en/international/go-to-market-guide/fdi-in-india.html"
-  title: "FDI in India - Startup Guide"
-  category: "rbi"
-  scrape_method: "static"
+
 
 - url: "https://lms.maharashtra.gov.in/"
   title: "Maharashtra Labour Management System (Shop & Establishment)"

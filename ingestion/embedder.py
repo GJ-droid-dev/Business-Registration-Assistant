@@ -48,13 +48,18 @@ class Embedder:
         if not texts:
             return []
             
+        batch_size = 96
+        all_vectors = []
         try:
-            embed_response = self.pc.inference.embed(
-                model=MODEL_NAME,
-                inputs=texts,
-                parameters={"input_type": "passage"}
-            )
-            return [data["values"] for data in embed_response]
+            for i in range(0, len(texts), batch_size):
+                batch = texts[i:i + batch_size]
+                embed_response = self.pc.inference.embed(
+                    model=MODEL_NAME,
+                    inputs=batch,
+                    parameters={"input_type": "passage"}
+                )
+                all_vectors.extend([data["values"] for data in embed_response])
+            return all_vectors
         except Exception as e:
             logger.error("embedder_encode_failed", error=str(e), count=len(texts))
             raise EmbeddingError(f"Failed to encode {len(texts)} chunks: {e}") from e

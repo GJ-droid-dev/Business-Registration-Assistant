@@ -79,7 +79,6 @@ async def scrape_dynamic(url: str) -> str:
         async with async_playwright() as p:
             browser = await p.chromium.launch(headless=True)
             context = await browser.new_context(
-                user_agent=HEADERS["User-Agent"],
                 ignore_https_errors=True,  # Some gov sites have iffy SSL chains
             )
             page = await context.new_page()

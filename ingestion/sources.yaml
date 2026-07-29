@@ -4,7 +4,7 @@
 - url: "https://www.gst.gov.in/help/registration"
   title: "GST Registration Help and FAQs"
   category: "gst"
-  scrape_method: "static"
+  scrape_method: "js"
 
 - url: "https://www.mca.gov.in/content/mca/global/en/mca/e-services/spic-e.html"
   title: "SPICe+ Form Information"
@@ -36,7 +36,7 @@
   category: "dpiit"
   scrape_method: "static"
 
-- url: "https://www.startupindia.gov.in/content/sih/en/faq.html"
+- url: "https://www.startupindia.gov.in/content/sih/en/faqs.html"
   title: "Startup India FAQs"
   category: "dpiit"
   scrape_method: "static"
@@ -89,14 +89,19 @@
 - url: "https://www.gst.gov.in/help/returns"
   title: "GST Returns Help"
   category: "gst"
-  scrape_method: "static"
+  scrape_method: "js"
 
 - url: "https://www.gst.gov.in/help/composition"
   title: "GST Composition Scheme"
   category: "gst"
-  scrape_method: "static"
+  scrape_method: "js"
 
 - url: "https://www.mca.gov.in/content/mca/global/en/mca/e-services/agile-pro.html"
   title: "AGILE-PRO Form Information"
   category: "mca"
+  scrape_method: "js"
+
+- url: "https://seedfund.startupindia.gov.in/"
+  title: "Startup India Seed Fund Scheme"
+  category: "dpiit"
   scrape_method: "js"

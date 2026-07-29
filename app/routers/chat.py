@@ -67,10 +67,19 @@ async def chat_endpoint(request: Request, body: ChatRequest) -> ChatResponse:
     # Success scenario
     source = rag_res.sources[0] if rag_res.sources else None
     
+    last_updated = datetime.now(tz=timezone.utc).strftime("%Y-%m-%d")
+    if source:
+        from app.db.connection import get_pool
+        from app.db.queries import get_source_by_url
+        pool = get_pool()
+        source_record = await get_source_by_url(pool, source)
+        if source_record and source_record.get("last_scraped"):
+            last_updated = source_record["last_scraped"].strftime("%Y-%m-%d")
+
     return ChatResponse(
         status="success",
         answer=rag_res.answer,
         source_url=source,
-        last_updated=datetime.now(tz=timezone.utc).strftime("%Y-%m-%d"),
+        last_updated=last_updated,
         classification="factual"
     )

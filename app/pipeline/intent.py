@@ -8,12 +8,11 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from typing import Any
 
 import structlog
-from groq import AsyncGroq
 
-from app.config import get_settings
+from app.exceptions import BizRegError, GenerationError
+from app.services.llm import LLMService
 
 logger = structlog.get_logger()
 
@@ -53,18 +52,16 @@ class IntentResult:
     category: str | None
 
 
-class IntentClassifierError(Exception):
+class IntentClassifierError(BizRegError):
     """Raised when intent classification fails or returns invalid format."""
 
 
 class IntentClassifier:
     """Service to classify user intents via Groq."""
 
-    def __init__(self) -> None:
-        settings = get_settings()
-        self.client = AsyncGroq(api_key=settings.groq_api_key)
-        # Use the fast, cheaper model for classification
-        self.model = settings.groq_fallback_model
+    def __init__(self, llm_service: LLMService | None = None) -> None:
+        self.llm_service = llm_service or LLMService()
+        self.client = self.llm_service.client
 
     async def classify(self, query: str) -> IntentResult:
         """Classify the user's query.
@@ -81,24 +78,18 @@ class IntentClassifier:
         logger.debug("classifying_intent", query_length=len(query))
 
         try:
-            response = await self.client.chat.completions.create(
-                model=self.model,
+            content = await self.llm_service.complete(
                 messages=[
                     {"role": "system", "content": INTENT_SYSTEM_PROMPT},
                     {"role": "user", "content": query},
                 ],
                 temperature=0.0,
                 max_tokens=50,
-                # Use JSON mode if supported by the model, otherwise rely on prompt
                 response_format={"type": "json_object"},
             )
-        except Exception as e:
+        except GenerationError as e:
             logger.error("intent_classification_api_failed", error=str(e))
             raise IntentClassifierError(f"Groq API call failed: {e}") from e
-
-        content = response.choices[0].message.content
-        if not content:
-            raise IntentClassifierError("Received empty response from Groq.")
 
         try:
             parsed = json.loads(content)

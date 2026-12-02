@@ -5,12 +5,13 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 import structlog
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Request
+from fastapi.responses import JSONResponse
 
+from app.exceptions import BizRegError
+from app.limiter import limiter
 from app.models import ChatRequest, ChatResponse
 from app.pipeline.rag import RAGPipeline
-
-from app.limiter import limiter
 
 logger = structlog.get_logger()
 router = APIRouter(tags=["chat"])
@@ -37,9 +38,22 @@ async def chat_endpoint(request: Request, body: ChatRequest) -> ChatResponse:
     
     try:
         rag_res = await pipeline.answer_query(body.query)
-    except Exception as e:
+    except (BizRegError, Exception) as e:
         logger.error("api_chat_pipeline_failed", error=str(e))
-        raise HTTPException(status_code=500, detail="Internal server error while processing query.")
+        error_body = ChatResponse(
+            status="error",
+            answer="An internal error occurred while processing your query. Please try again shortly.",
+            classification="error",
+        )
+        return JSONResponse(status_code=500, content=error_body.model_dump())
+
+    if rag_res.is_error:
+        error_body = ChatResponse(
+            status="error",
+            answer=rag_res.answer,
+            classification="error",
+        )
+        return JSONResponse(status_code=503, content=error_body.model_dump())
         
     # Map pipeline responses to API model
     if "I detected potentially sensitive information" in rag_res.answer:

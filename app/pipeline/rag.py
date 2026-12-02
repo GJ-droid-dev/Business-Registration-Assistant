@@ -11,16 +11,17 @@ import time
 from dataclasses import dataclass
 
 import structlog
-from groq import AsyncGroq
 
 from app.config import get_settings
 from app.db.connection import get_pool
 from app.db.queries import log_query
-from app.pipeline.guards import check_pii, OutputGuard
-from app.pipeline.intent import IntentClassifier
+from app.exceptions import GenerationError
+from app.pipeline.guards import OutputGuard, check_pii
+from app.pipeline.intent import IntentClassifier, IntentClassifierError
 from app.pipeline.prompts import QA_SYSTEM_PROMPT, format_context
-from app.services.reranker import Reranker
-from app.services.retriever import Retriever
+from app.services.llm import LLMService
+from app.services.reranker import Reranker, RerankerError
+from app.services.retriever import RetrievalError, Retriever
 
 logger = structlog.get_logger()
 
@@ -30,6 +31,7 @@ class RAGResponse:
     """The final response from the pipeline."""
     answer: str
     sources: list[str]
+    is_error: bool = False
 
 
 class RAGPipeline:
@@ -38,10 +40,13 @@ class RAGPipeline:
     def __init__(self) -> None:
         """Initialize all pipeline components."""
         settings = get_settings()
-        self.groq_client = AsyncGroq(api_key=settings.groq_api_key)
-        self.generation_model = settings.groq_primary_model
-        
-        self.intent_classifier = IntentClassifier()
+        self.llm_service = LLMService()
+        self.groq_client = self.llm_service.client
+        self.generation_model = (
+            settings.gemini_model if settings.gemini_api_key else settings.groq_primary_model
+        )
+
+        self.intent_classifier = IntentClassifier(llm_service=self.llm_service)
         self.retriever = Retriever()
         self.reranker = Reranker()
 
@@ -78,7 +83,15 @@ class RAGPipeline:
             )
 
         # 2. Intent Classification
-        intent = await self.intent_classifier.classify(query)
+        try:
+            intent = await self.intent_classifier.classify(query)
+        except IntentClassifierError as e:
+            logger.error("rag_intent_classification_failed", error=str(e))
+            return RAGResponse(
+                answer="I'm sorry, the language model is temporarily unavailable. Please try again shortly.",
+                sources=[],
+                is_error=True,
+            )
         
         if intent.classification == "out_of_scope":
             latency_ms = int((time.monotonic() - start_time) * 1000)
@@ -111,9 +124,13 @@ class RAGPipeline:
         # 3. Retrieval
         try:
             chunks = self.retriever.get_relevant_chunks(query, category=intent.category, top_k=5)
-        except Exception as e:
+        except RetrievalError as e:
             logger.error("rag_retrieval_failed", error=str(e))
-            return RAGResponse(answer="I'm sorry, I encountered an error searching the official guidelines.", sources=[])
+            return RAGResponse(
+                answer="I'm having trouble finding information right now. Please try again shortly.",
+                sources=[],
+                is_error=True,
+            )
             
         if not chunks:
             latency_ms = int((time.monotonic() - start_time) * 1000)
@@ -129,9 +146,13 @@ class RAGPipeline:
         # 4. Reranking
         try:
             reranked = self.reranker.rerank_chunks(query, chunks, top_n=3)
-        except Exception as e:
+        except RerankerError as e:
             logger.error("rag_reranking_failed", error=str(e))
-            return RAGResponse(answer="I'm sorry, I encountered an error processing the guidelines.", sources=[])
+            return RAGResponse(
+                answer="I'm sorry, I encountered an error processing the guidelines.",
+                sources=[],
+                is_error=True,
+            )
             
         top_score = reranked[0].get("_rerank_score") if reranked else None
         
@@ -141,20 +162,19 @@ class RAGPipeline:
         
         try:
             logger.debug("calling_llm", context_length=len(context))
-            response = await self.groq_client.chat.completions.create(
-                model=self.generation_model,
+            answer = await self.llm_service.complete(
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": query},
                 ],
-                temperature=0.0,
-                max_tokens=300,
             )
-        except Exception as e:
+        except GenerationError as e:
             logger.error("llm_generation_failed", error=str(e))
-            return RAGResponse(answer="I'm sorry, the language model encountered an error.", sources=[])
-
-        answer = response.choices[0].message.content or "I cannot answer this based on the official guidelines."
+            return RAGResponse(
+                answer="I'm sorry, the language model encountered an error.",
+                sources=[],
+                is_error=True,
+            )
         
         sources = list({c.get("source_url") for c in reranked if c.get("source_url")})
         

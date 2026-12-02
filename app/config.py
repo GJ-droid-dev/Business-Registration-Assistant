@@ -22,14 +22,18 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
     # ── Required: External service credentials ──────────────────────────────
-    groq_api_key: str
+    gemini_api_key: str = ""
+    groq_api_key: str = ""
     pinecone_api_key: str
     pinecone_index_name: str = "biz-reg-india"
     neon_database_url: str  # Must include ?sslmode=require
 
-    # ── Groq LLM settings ───────────────────────────────────────────────────
-    groq_primary_model: str = "llama-3.3-70b-versatile"
-    groq_fallback_model: str = "llama-3.1-8b-instant"
+    # ── Gemini LLM settings ─────────────────────────────────────────────────
+    gemini_model: str = "gemini-3.8-flash"
+
+    # ── Groq LLM settings (fallback / secondary provider) ───────────────────
+    groq_primary_model: str = "qwen/qwen3.8-27b"
+    groq_fallback_model: str = "openai/gpt-oss-20b"
     groq_temperature: float = 0.0
     groq_max_tokens: int = 150
 
